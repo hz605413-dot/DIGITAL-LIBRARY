@@ -1,0 +1,510 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="LibraryOS - Digital Library Management System">
+
+    <meta name="theme-color" content="#123c2d">
+
+    <title>Digital Library</title>
+
+    <!-- Website Favicon -->
+    <link rel="icon"
+          type="image/webp"
+          href="/images/LMS-Logo.webp">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="/app.css">
+</head>
+
+<body>
+
+    <!-- Skip Navigation -->
+    <a class="skip-link" href="#content">
+        Skip to main content
+    </a>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside>
+
+        <!-- Brand / Logo -->
+        <div class="brand">
+
+            <img
+                src="/images/LMS-Logo.webp"
+                alt="LibraryOS Logo"
+                class="brand-logo"
+            >
+
+            <div class="brand-text">
+                <h2>LibraryOS</h2>
+                <small>DIGITAL LIBRARY</small>
+            </div>
+
+        </div>
+
+        <!-- Navigation -->
+        <nav aria-label="Main navigation">
+
+            <button type="button" data-view="dashboard">
+                ◈ &nbsp; Overview
+            </button>
+
+            <button type="button" data-view="books">
+                ▤ &nbsp; Books
+            </button>
+
+            <button type="button" data-view="members">
+                ♙ &nbsp; Members
+            </button>
+
+            <button type="button" data-view="loans">
+                ⇄ &nbsp; Issue / Return
+            </button>
+
+            <button type="button" data-view="payments">
+                ◉ &nbsp; Payments
+            </button>
+
+            <button type="button" data-view="reader">
+                ▣ &nbsp; Digital Library
+            </button>
+
+            <button type="button" data-view="bookmarks">
+                ★ &nbsp; My Bookmarks
+            </button>
+
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <footer>
+            <span>✦ DIGITAL LIBRARY</span>
+            <small>LibraryOS · Refactored Edition</small>
+        </footer>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main id="content">
+
+        <!-- Page Header -->
+        <header>
+
+            <small>DIGITAL LIBRARY MANAGEMENT SYSTEM</small>
+
+            <h1 id="title">Overview</h1>
+
+        </header>
+
+
+        <!-- ================= OVERVIEW ================= -->
+
+        <section
+            id="dashboard"
+            class="view"
+            aria-labelledby="title"
+        >
+
+            <div class="stats">
+
+                <article>
+                    Total Books
+                    <b id="sBooks">—</b>
+                </article>
+
+                <article>
+                    Members
+                    <b id="sMembers">—</b>
+                </article>
+
+                <article>
+                    Active Loans
+                    <b id="sLoans">—</b>
+                </article>
+
+                <article>
+                    Overdue
+                    <b id="sOverdue">—</b>
+                </article>
+
+                <article>
+                    Payments Collected
+                    <b id="sPayments">—</b>
+                </article>
+
+            </div>
+
+            <div class="panel">
+
+                <h2>Welcome to LibraryOS</h2>
+
+                <p>
+                    Your Digital Library Management System.
+                    Manage books, members, issue and return activity,
+                    overdue fines and payments from one place.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= BOOK MANAGEMENT ================= -->
+
+        <section id="books" class="view" hidden>
+
+            <div class="panel">
+
+                <h2>Add / Edit Book</h2>
+
+                <form id="bookForm" class="grid">
+
+                    <input type="hidden" id="bookId">
+
+                    <label>
+                        Book Title
+                        <input
+                            id="bTitle"
+                            type="text"
+                            required
+                            autocomplete="off"
+                            placeholder="Enter book title"
+                        >
+                    </label>
+
+                    <label>
+                        Author
+                        <input
+                            id="bAuthor"
+                            type="text"
+                            autocomplete="off"
+                            placeholder="Enter author name"
+                        >
+                    </label>
+
+                    <label>
+                        ISBN
+                        <input
+                            id="bIsbn"
+                            type="text"
+                            autocomplete="off"
+                            placeholder="Enter ISBN"
+                        >
+                    </label>
+
+                    <label>
+                        Category
+                        <input
+                            id="bCategory"
+                            type="text"
+                            autocomplete="off"
+                            placeholder="Enter category"
+                        >
+                    </label>
+
+                    <label>
+                        Total Copies
+                        <input
+                            id="bCopies"
+                            type="number"
+                            min="0"
+                            value="1"
+                        >
+                    </label>
+
+                    <label>
+                        Book Cover Image
+                        <input
+                            id="bImage"
+                            type="file"
+                            accept="image/*"
+                        >
+                    </label>
+
+                    <div class="actions">
+
+                        <button type="submit">
+                            Save Book
+                        </button>
+
+                        <button
+                            type="button"
+                            class="light"
+                            onclick="resetBook()"
+                        >
+                            Clear Form
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <div class="panel">
+
+                <h2>Book Inventory</h2>
+
+                <input
+                    id="search"
+                    type="search"
+                    placeholder="Search by title, author or ISBN..."
+                    aria-label="Search books"
+                    oninput="renderBooks()"
+                >
+
+                <div id="bookList" class="cards"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= MEMBERS ================= -->
+
+        <section id="members" class="view" hidden>
+
+            <div class="panel">
+
+                <h2>Register Library Member</h2>
+
+                <form id="memberForm" class="grid">
+
+                    <input type="hidden" id="memberId">
+
+                    <label>
+                        Full Name
+                        <input
+                            id="mName"
+                            type="text"
+                            required
+                            autocomplete="off"
+                            placeholder="Enter full name"
+                        >
+                    </label>
+
+                    <label>
+                        Email Address
+                        <input
+                            id="mEmail"
+                            type="email"
+                            autocomplete="off"
+                            placeholder="Enter email"
+                        >
+                    </label>
+
+                    <label>
+                        Phone Number
+                        <input
+                            id="mPhone"
+                            type="tel"
+                            autocomplete="off"
+                            placeholder="Enter phone number"
+                        >
+                    </label>
+
+                    <label>
+                        Address
+                        <input
+                            id="mAddress"
+                            type="text"
+                            autocomplete="off"
+                            placeholder="Enter address"
+                        >
+                    </label>
+
+                    <div class="actions">
+
+                        <button type="submit">
+                            Save Member
+                        </button>
+
+                        <button
+                            type="button"
+                            class="light"
+                            onclick="resetMember()"
+                        >
+                            Clear Form
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <div class="panel">
+
+                <h2>Registered Members</h2>
+
+                <div id="memberList"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ISSUE / RETURN ================= -->
+
+        <section id="loans" class="view" hidden>
+
+            <div class="panel">
+
+                <h2>Issue a Book</h2>
+
+                <form id="loanForm" class="grid">
+
+                    <label>
+                        Select Book
+                        <select id="loanBook"></select>
+                    </label>
+
+                    <label>
+                        Select Member
+                        <select id="loanMember"></select>
+                    </label>
+
+                    <label>
+                        Due Date
+                        <input
+                            id="dueDate"
+                            type="date"
+                            required
+                        >
+                    </label>
+
+                    <div class="actions">
+
+                        <button type="submit">
+                            Issue Book
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <div class="panel">
+
+                <h2>Issue / Return History</h2>
+
+                <div id="loanList"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= DIGITAL LIBRARY ================= -->
+
+        <section id="reader" class="view" hidden>
+
+            <div class="panel">
+
+                <h2>Digital Library</h2>
+
+                <p>
+                    Explore the digital book collection.
+                    Search for books and open available reading material.
+                </p>
+
+                <input
+                    id="readerSearch"
+                    type="search"
+                    placeholder="Search digital books..."
+                    aria-label="Search the digital library"
+                    oninput="renderReader()"
+                >
+
+                <div id="readerList" class="cards"></div>
+
+            </div>
+
+
+            <!-- Digital Book Reader -->
+
+            <div
+                id="readerPane"
+                class="panel"
+                hidden
+            ></div>
+
+        </section>
+
+
+        <!-- ================= BOOKMARKS ================= -->
+
+        <section id="bookmarks" class="view" hidden>
+
+            <div class="panel">
+
+                <h2>My Bookmarks</h2>
+
+                <p>
+                    Access your saved reading positions,
+                    pages and personal notes.
+                </p>
+
+                <div id="bookmarkList"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PAYMENTS ================= -->
+
+        <section id="payments" class="view" hidden>
+
+            <div class="panel">
+
+                <h2>Outstanding Fines</h2>
+
+                <p>
+                    Fine policy: PKR 50 per overdue day,
+                    calculated when a book is returned.
+                </p>
+
+                <div id="outstanding"></div>
+
+            </div>
+
+
+            <div class="panel">
+
+                <h2>Payment History</h2>
+
+                <div id="paymentList"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= NOTIFICATIONS ================= -->
+
+        <div
+            id="toast"
+            role="status"
+            aria-live="polite"
+        ></div>
+
+    </main>
+
+
+    <!-- JavaScript -->
+    <script src="/app.js"></script>
+
+</body>
+</html>

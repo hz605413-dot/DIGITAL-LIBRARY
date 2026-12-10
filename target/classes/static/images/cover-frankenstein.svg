@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="600" viewBox="0 0 420 600">
+<rect width="420" height="600" fill="#4d536f"/><rect x="20" y="20" width="380" height="560" rx="12" fill="none" stroke="#e7e4dc" stroke-width="3"/>
+<circle cx="210" cy="205" r="92" fill="#e7e4dc" opacity=".18"/><path d="M130 250 Q210 145 290 250 Q210 330 130 250Z" fill="#e7e4dc" opacity=".3"/>
+<text x="210" y="385" text-anchor="middle" font-family="Georgia,serif" font-size="31" font-weight="bold" fill="#e7e4dc">Frankenstein</text>
+<text x="210" y="435" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#e7e4dc">Mary Shelley</text>
+<text x="210" y="535" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" letter-spacing="4" fill="#e7e4dc">LIBRARY COLLECTION</text></svg>
