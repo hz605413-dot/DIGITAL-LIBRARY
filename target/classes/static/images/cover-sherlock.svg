@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="600" viewBox="0 0 420 600">
-<rect width="420" height="600" fill="#345b52"/><rect x="20" y="20" width="380" height="560" rx="12" fill="none" stroke="#e9dfc9" stroke-width="3"/>
-<circle cx="210" cy="205" r="92" fill="#e9dfc9" opacity=".18"/><path d="M130 250 Q210 145 290 250 Q210 330 130 250Z" fill="#e9dfc9" opacity=".3"/>
-<text x="210" y="385" text-anchor="middle" font-family="Georgia,serif" font-size="31" font-weight="bold" fill="#e9dfc9">Sherlock Holmes</text>
-<text x="210" y="435" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#e9dfc9">Arthur Conan Doyle</text>
-<text x="210" y="535" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" letter-spacing="4" fill="#e9dfc9">LIBRARY COLLECTION</text></svg>
